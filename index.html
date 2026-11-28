@@ -3,27 +3,38 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f8faf7" />
-    <meta name="description" content="济宁一中 VOCALOID 社网站，提供学校简介、校史和校区信息。" />
+    <meta name="theme-color" content="#f9faf5" />
+    <meta name="description" content="济宁一中 VOCALOID 社网站，收录学校简介、校区信息和 VOCALOID 入门介绍。" />
     <title>济宁一中 VOCALOID 社</title>
     <link rel="icon" href="assets/favicon.ico" sizes="any" />
     <link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64" />
+    <script src="theme.js"></script>
     <link rel="stylesheet" href="styles.css" />
     <script src="script.js" defer></script>
   </head>
-  <body>
+  <body class="home">
     <a class="skip-link" href="#main">跳到正文</a>
 
     <header class="site-header">
       <div class="header-inner">
         <a class="brand" href="#top">
-          <img class="brand-logo" src="assets/club-logo.png" alt="" width="48" height="48" />
+          <img class="brand-logo" src="assets/club-logo-64.webp" srcset="assets/club-logo-64.webp 64w, assets/club-logo-128.webp 128w, assets/club-logo-192.webp 192w, assets/club-logo.png 512w" sizes="(max-width: 620px) 46px, 56px" alt="" width="56" height="56" />
           <span class="brand-name">济宁一中<span>VOCALOID CLUB</span></span>
         </a>
         <nav class="main-nav" aria-label="主要导航">
           <a class="nav-link" href="#school">关于济宁一中<span aria-hidden="true">↗</span></a>
           <a class="nav-link" href="#club">关于济宁一中VOCALOID社<span aria-hidden="true">↗</span></a>
         </nav>
+        <button class="theme-toggle" type="button" aria-label="深色模式" aria-pressed="false" title="切换浅色和深色模式" hidden>
+          <!-- Lucide Sun and Moon. See assets/lucide-LICENSE.txt. -->
+          <svg class="theme-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="theme-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+          </svg>
+        </button>
       </div>
     </header>
 
@@ -31,11 +42,19 @@
       <section class="hero" id="top" aria-labelledby="hero-title">
         <div class="hero-inner page-width">
           <div class="hero-copy">
+            <div class="mixer" aria-hidden="true">
+              <div class="mixer-channels">
+                <i class="mixer-channel"></i><i class="mixer-channel"></i>
+                <i class="mixer-channel"></i><i class="mixer-channel"></i>
+              </div>
+              <div class="mixer-master"><i class="mixer-meter"></i><i class="mixer-dial"></i></div>
+            </div>
             <h1 id="hero-title">济宁一中<br /><span>VOCALOID 社</span></h1>
             <a class="explore-link" href="#school">了解学校 <span aria-hidden="true">↓</span></a>
           </div>
 
           <div class="hero-visual">
+            <div class="vinyl-record" aria-hidden="true"></div>
             <figure class="campus-photo">
               <span class="photo-tape" aria-hidden="true"></span>
               <img src="assets/campus.webp" alt="济宁一中北湖校区校门，校名石后方是红白相间的教学楼" width="640" height="428" fetchpriority="high" />
@@ -43,13 +62,13 @@
             </figure>
           </div>
         </div>
+        <div class="sound-strip page-width" aria-hidden="true"><i></i></div>
       </section>
 
       <section class="school-section page-width" id="school" aria-labelledby="school-title" tabindex="-1">
-        <div class="section-heading"><h2 id="school-title">关于济宁一中</h2></div>
-
         <div class="school-intro">
           <div class="school-intro-copy">
+            <div class="section-heading"><h2 id="school-title">关于济宁一中</h2></div>
             <p>济宁市第一中学简称济宁一中，是济宁市教育局主管的公立全日制普通高中。</p>
             <p>学校创办于1902年，前身是济宁直隶州官立中学堂，也是清末山东较早开办的新式学校之一。</p>
             <a class="detail-link" href="school.html">查看详细介绍<span aria-hidden="true">↗</span></a>
@@ -100,9 +119,17 @@
       </section>
 
       <section class="club-section" id="club" aria-labelledby="club-title" tabindex="-1">
-        <div class="page-width">
-          <div class="section-heading"><h2 id="club-title">关于济宁一中VOCALOID社</h2></div>
-          <div class="club-content"><!-- 社团介绍留空，待补充。 --></div>
+        <div class="club-inner page-width">
+          <div>
+            <div class="section-heading"><h2 id="club-title">关于济宁一中 VOCALOID 社</h2></div>
+            <div class="club-content">
+              <p>很多人是从初音未来的歌认识 VOCALOID 的。把旋律和歌词写进软件，再选一个声库，就可以合成一段歌声。</p>
+              <p>听同一首歌的不同翻唱时，可以留意咬字、换气和尾音。即使用的是同一个声库，调声的人也能让它唱出不同的感觉。</p>
+            </div>
+          </div>
+          <div class="club-emblem" aria-hidden="true">
+            <img src="assets/club-logo.png" srcset="assets/club-logo-192.webp 192w, assets/club-logo-384.webp 384w, assets/club-logo.png 512w" sizes="(max-width: 620px) 148px, 176px" alt="" width="176" height="176" loading="lazy" />
+          </div>
         </div>
       </section>
     </main>

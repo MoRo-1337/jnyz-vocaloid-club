@@ -26,7 +26,7 @@ if ('IntersectionObserver' in window) {
     });
 
     updateNavigation();
-  }, { rootMargin: '-150px 0px -45% 0px', threshold: 0 });
+  }, { rootMargin: '-150px 0px -144px 0px', threshold: 0 });
 
   sections.forEach((section) => sectionObserver.observe(section));
 }
